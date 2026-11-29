@@ -1,0 +1,7 @@
+node_modules/
+out/
+.DS_Store
+
+# Renders privados del proyecto: no se versionan (copiarlos a mano)
+public/img/
+render/
