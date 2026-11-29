@@ -13,6 +13,7 @@ import { Escena10 } from './Escena10';
 import { Escena11 } from './Escena11';
 import { Escena12 } from './Escena12';
 import { Escena13 } from './Escena13';
+import { Escena14 } from './Escena14';
 
 export const ESCENA_COMPONENTE: Record<EscenaId, React.FC> = {
   Escena01,
@@ -28,4 +29,5 @@ export const ESCENA_COMPONENTE: Record<EscenaId, React.FC> = {
   Escena11,
   Escena12,
   Escena13,
+  Escena14,
 };

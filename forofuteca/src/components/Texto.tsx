@@ -55,7 +55,7 @@ export const Golpe: React.FC<{ en: number; children: React.ReactNode; style?: Re
 
 export const estiloDisplay = (tamano: number, color: string = COLOR.blanco): React.CSSProperties => ({
   fontFamily: TIPO.display,
-  fontWeight: 800,
+  fontWeight: 700,
   fontSize: Math.max(tamano, TIPO.minimo),
   lineHeight: 0.95,
   letterSpacing: TIPO.trackingDisplay,
@@ -67,7 +67,7 @@ export const estiloDisplay = (tamano: number, color: string = COLOR.blanco): Rea
 
 export const estiloTexto = (tamano: number, color: string = COLOR.blanco): React.CSSProperties => ({
   fontFamily: TIPO.texto,
-  fontWeight: 600,
+  fontWeight: 500,
   fontSize: Math.max(tamano, TIPO.minimo),
   lineHeight: 1.15,
   letterSpacing: TIPO.trackingTexto,

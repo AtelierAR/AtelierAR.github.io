@@ -1,6 +1,6 @@
 # FORO FUTECA · Animación de presentación
 
-Pieza de 104 s sobre el Foro Futeca (Ciudad de Guatemala): cifras, fachada, campus, plaza,
+Pieza de 114 s sobre el Foro Futeca (Ciudad de Guatemala): cifras, fachada, campus, plaza,
 anfiteatro, acceso y concourse, museo, gradas, cubierta, premium, amenidades y programa.
 Hecha en **Remotion 4.0.528** (React + TypeScript), 1920×1080 a 30 fps, con versión 4K desde el
 mismo código. Misma arquitectura que `../infierno365`.
@@ -14,7 +14,7 @@ npm run dev
 
 Composiciones: `Apertura` (pieza completa), `Apertura4K` (3840×2160) y `Escenas/Escena01…10`.
 
-## Storyboard (104 s)
+## Storyboard (114 s)
 
 Todas las imágenes, clips y gráficas vienen del sitio interactivo **«Foro Futeca.html»**
 (HKS · Diseño esquemático 2026). Las escenas dejan aire después del último texto para que
@@ -25,16 +25,17 @@ el presentador pueda hablar.
 | 01 | Foro Futeca | 0–8 | Clip aéreo (portada) · **golpe** del nombre |
 | 02 | En cifras | 8–16 | Contador a «35 MIL» aforo · 270,000 m², 17 niveles, 188 suites, 365 días |
 | 03 | Una piel que respira | 16–24 | Clip de fachada · 58 m, 720 m, 5,200 paneles |
-| 04 | Un campus urbano | 24–32 | Clip aéreo del campus · gráfica de metas (renovable, carbono, movilidad, suelo, área verde) |
-| 05 | La plaza | 32–40 | Clips Bahía → Plaza · 6 accesos, < 3 min del parqueo a la puerta |
-| 06 | El anfiteatro | 40–47 | Render del anfiteatro · 1,500 personas al aire libre |
-| 07 | Del acceso al concourse | 47–55 | Clips acceso → concourse · 13 mil personas/hora, 100 % boleto digital, 42 puntos de venta, 14,200 m² |
-| 08 | El museo | 55–61 | Render del museo y tienda oficial |
-| 09 | Las gradas | 61–69 | Clip del graderío · insertos SRO y GA · 35,000 aforo |
-| 10 | Cubierta e iluminación | 69–77 | Clips cubierta → concierto · 92 % eficiencia, 20 % menos peso · scoreboard 360°, anillo LED, RGBW |
-| 11 | Premium | 77–85 | Clip del vestíbulo · gráfica de mezcla de 188 suites · renders de las tres suites |
-| 12 | Amenidades y programa | 85–93 | Clip de interiores · gráfica del programa arquitectónico · amenidades y centro de convenciones |
-| 13 | Donde la ciudad se reúne | 93–104 | Clip de cierre · **golpe** del nombre · 3 s estáticos |
+| 04 | Viento y clima | 24–34 | Clip de la simulación de viento · la piel filtra el sol, ventila el vestíbulo y se abre a las plazas |
+| 05 | Un campus urbano | 34–42 | Clip aéreo del campus · gráfica de metas (renovable, carbono, movilidad, suelo, área verde) |
+| 06 | La plaza | 42–50 | Clips Bahía → Plaza · 6 accesos, < 3 min del parqueo a la puerta |
+| 07 | El anfiteatro | 50–57 | Render del anfiteatro · 1,500 personas al aire libre |
+| 08 | Del acceso al concourse | 57–65 | Clips acceso → concourse · 13 mil personas/hora, 100 % boleto digital, 42 puntos de venta, 14,200 m² |
+| 09 | El museo | 65–71 | Render del museo y tienda oficial |
+| 10 | Las gradas | 71–79 | Clip del graderío · insertos SRO y GA · 35,000 aforo |
+| 11 | Cubierta e iluminación | 79–87 | Clips cubierta → concierto · 92 % eficiencia, 20 % menos peso · scoreboard 360°, anillo LED, RGBW |
+| 12 | Premium | 87–95 | Clip del vestíbulo · gráfica de mezcla de 188 suites · renders de las tres suites |
+| 13 | Amenidades y programa | 95–103 | Clip de interiores · gráfica del programa arquitectónico · amenidades y centro de convenciones |
+| 14 | Donde la ciudad se reúne | 103–114 | Clip de cierre · **golpe** del nombre · 3 s estáticos |
 
 ## Cambiar textos, cifras e imágenes
 
@@ -48,7 +49,7 @@ el presentador pueda hablar.
 
 `public/audio/soundtrack.mp3` es música sintética tenue y futurista, sin golpes, campanas ni
 alarmas, y sin derechos de terceros: pads, bajo suave, un pulso lento y aire.
-Se regenera con `python3 scripts/generar-soundtrack.py 104` (requiere numpy y ffmpeg).
+Se regenera con `python3 scripts/generar-soundtrack.py 114` (requiere numpy y ffmpeg).
 Para usar otra pista, reemplaza el archivo con el mismo nombre. Para un render mudo:
 `AUDIO.habilitado = false` en `brand.ts`.
 
@@ -58,9 +59,16 @@ Para usar otra pista, reemplaza el archivo con el mismo nombre. Para un render m
 npm run render       # → render/foro_futeca_1080p.mp4
 npm run render:4k    # → render/foro_futeca_2160p.mp4 (opcional)
 npm run stills       # → render/stills/NN_escena.png
+npm run reparar      # corrige cuadros sueltos mal capturados por Chrome (si los hay)
 ```
 
 Detrás de un proxy o sin descarga de Chrome: `npm run render -- --browser-executable=/ruta/a/chrome`.
+
+## Tipografía
+
+**Futura** para todo el texto, sin puntos al final de frases. Futura es comercial: si está instalada
+en la máquina que renderiza (viene con macOS), se usa; si no, el respaldo es **Jost** (Google Fonts),
+una geométrica libre inspirada en Futura. Para forzar Futura en otra máquina, instálala en el sistema.
 
 ## Paleta y accesibilidad
 

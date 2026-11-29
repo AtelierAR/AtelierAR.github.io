@@ -9,6 +9,7 @@
     "render": "remotion render Apertura render/foro_futeca_1080p.mp4 --codec=h264 --crf=20",
     "render:4k": "remotion render Apertura4K render/foro_futeca_2160p.mp4 --codec=h264 --crf=20",
     "stills": "node scripts/stills.mjs",
+    "reparar": "node scripts/reparar-cuadros.mjs",
     "audio:marcadores": "node scripts/audio-marcadores.mjs",
     "typecheck": "tsc --noEmit"
   },

@@ -1,53 +1,48 @@
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Sequence, useCurrentFrame } from 'remotion';
 import { COLOR, seg, T } from '../constants/brand';
 import { COPY } from '../constants/copy';
-import { BarrasH } from '../components/Bloques';
-import { Clip, Imagen, Velo } from '../components/Medios';
+import { Datos } from '../components/Bloques';
+import { Filete } from '../components/Lineas';
+import { Clip, Velo } from '../components/Medios';
 import { estiloDisplay, estiloTexto, Revelar } from '../components/Texto';
-import { entrada } from '../components/utilidades';
+import { tramo } from '../components/utilidades';
 
-/** 11 · PREMIUM — vestíbulo de triple altura, mezcla de 188 suites y las tres suites (sitio: 06 — Premium). */
+/** 11 · CUBIERTA E ILUMINACIÓN — bóveda sin columnas y el modo concierto (sitio: 03, 04 y 05). */
 export const Escena11: React.FC = () => {
   const frame = useCurrentFrame();
+  const cambio = seg(T.e11.cambio);
+  const fundido = tramo(frame, cambio, cambio + 20);
+  // El primer bloque de texto sale antes de que entre el segundo (nunca se enciman).
+  const salidaA = tramo(frame, cambio - 12, cambio + 2);
   return (
     <AbsoluteFill style={{ background: COLOR.fondo }}>
-      <div style={{ position: 'absolute', left: 0, top: 0, width: 900, height: 1080 }}>
-        <Clip nombre="vestibulo" duracion={seg(8)} />
-        <Velo fondo="linear-gradient(90deg, rgba(12,22,40,0) 60%, rgba(12,22,40,1) 100%)" />
-      </div>
-      <div style={{ position: 'absolute', left: 980, top: 70, display: 'flex', alignItems: 'flex-end', gap: 28 }}>
-        <Revelar desde={seg(T.e11.cifra)}>
-          <div style={{ ...estiloDisplay(190, COLOR.dorado) }}>{COPY.premium.cifra}</div>
+      <Clip nombre="cubierta" duracion={cambio + 20} />
+      <Sequence from={cambio}>
+        <Clip nombre="iluminacion" duracion={seg(8) - cambio} style={{ opacity: fundido }} />
+      </Sequence>
+      <Velo fondo="linear-gradient(90deg, rgba(12,22,40,0.94) 0%, rgba(12,22,40,0.82) 40%, rgba(12,22,40,0.15) 72%, rgba(12,22,40,0.05) 100%)" />
+      <div style={{ position: 'absolute', left: 120, top: 110, display: 'flex', flexDirection: 'column', gap: 28, opacity: 1 - salidaA }}>
+        <Revelar desde={seg(T.e11.texto)}>
+          <div style={{ ...estiloDisplay(104), whiteSpace: 'pre-line' }}>{COPY.cubierta.texto}</div>
         </Revelar>
-        <Revelar desde={seg(T.e11.cifra) + 8}>
-          <div style={{ ...estiloTexto(40), paddingBottom: 22 }}>{COPY.premium.etiqueta}</div>
+        <Filete desde={seg(T.e11.texto) + 8} ancho={160} />
+      </div>
+      <div style={{ position: 'absolute', left: 120, top: 640, opacity: 1 - salidaA }}>
+        <Datos datos={COPY.cubierta.datos} desde={seg(T.e11.datos)} tamano={110} />
+      </div>
+      <div style={{ position: 'absolute', left: 120, top: 110, display: 'flex', flexDirection: 'column', gap: 40 }}>
+        <Revelar desde={seg(T.e11.textoB)}>
+          <div style={{ ...estiloDisplay(92), whiteSpace: 'pre-line' }}>{COPY.cubierta.textoB}</div>
         </Revelar>
+        <div style={{ display: 'flex', gap: 16 }}>
+          {COPY.cubierta.chips.map((c, i) => (
+            <Revelar key={c} desde={seg(T.e11.chips) + i * 8}>
+              <div style={{ ...estiloTexto(36, COLOR.dorado), border: `2px solid ${COLOR.dorado}`, padding: '10px 20px', whiteSpace: 'nowrap', background: 'rgba(12,22,40,0.6)' }}>{c}</div>
+            </Revelar>
+          ))}
+        </div>
       </div>
-      <div style={{ position: 'absolute', left: 980, top: 300 }}>
-        <BarrasH barras={COPY.premium.barras} desde={seg(T.e11.barras)} paso={seg(T.e11.pasoBarra)} ancho={820} alto={10} />
-      </div>
-      {['suite-premium', 'suite-double', 'suite-triple'].map((n, i) => {
-        const p = entrada(frame, seg(T.e11.fotos) + i * 8, 24);
-        return (
-          <div
-            key={n}
-            style={{
-              position: 'absolute',
-              left: 120 + i * 250,
-              top: 830,
-              width: 230,
-              height: 150,
-              overflow: 'hidden',
-              border: `2px solid ${COLOR.dorado}`,
-              opacity: p,
-              transform: `translateY(${(1 - p) * 24}px)`,
-            }}
-          >
-            <Imagen nombre={n} duracion={seg(8)} zoom={[1.15, 1.0]} />
-          </div>
-        );
-      })}
     </AbsoluteFill>
   );
 };

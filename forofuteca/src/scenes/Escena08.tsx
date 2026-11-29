@@ -1,24 +1,39 @@
 import React from 'react';
-import { AbsoluteFill } from 'remotion';
+import { AbsoluteFill, Sequence, useCurrentFrame } from 'remotion';
 import { COLOR, seg, T } from '../constants/brand';
 import { COPY } from '../constants/copy';
+import { Datos } from '../components/Bloques';
 import { Filete } from '../components/Lineas';
-import { Imagen, Velo } from '../components/Medios';
-import { estiloDisplay, estiloTexto, Revelar } from '../components/Texto';
+import { Clip, Velo } from '../components/Medios';
+import { estiloDisplay, Revelar } from '../components/Texto';
+import { tramo } from '../components/utilidades';
 
-/** 08 · EL MUSEO — galería del club y tienda oficial (sitio: 07 — Experiencia · Museo). */
-export const Escena08: React.FC = () => (
-  <AbsoluteFill style={{ background: COLOR.fondo }}>
-    <Imagen nombre="museo" duracion={seg(6)} zoom={[1.02, 1.12]} paneo={[0, -50]} />
-    <Velo fondo="linear-gradient(0deg, rgba(12,22,40,0.96) 0%, rgba(12,22,40,0.85) 30%, rgba(12,22,40,0.1) 62%)" />
-    <div style={{ position: 'absolute', left: 120, top: 640, display: 'flex', flexDirection: 'column', gap: 24 }}>
-      <Revelar desde={seg(T.e08.texto)}>
-        <div style={{ ...estiloDisplay(130) }}>{COPY.museo.texto}</div>
-      </Revelar>
-      <Filete desde={seg(T.e08.texto) + 8} ancho={160} />
-      <Revelar desde={seg(T.e08.nota)}>
-        <div style={{ ...estiloTexto(40), whiteSpace: 'pre-line', lineHeight: 1.35 }}>{COPY.museo.nota}</div>
-      </Revelar>
-    </div>
-  </AbsoluteFill>
-);
+/** 08 · DEL ACCESO AL CONCOURSE — torniquetes y anillo continuo (sitio: Acceso GA, GA Concourse). */
+export const Escena08: React.FC = () => {
+  const frame = useCurrentFrame();
+  const cambio = seg(T.e08.cambio);
+  const fundido = tramo(frame, cambio, cambio + 20);
+  // El primer bloque de texto sale antes de que entre el segundo (nunca se enciman).
+  const salidaA = tramo(frame, cambio - 12, cambio + 2);
+  return (
+    <AbsoluteFill style={{ background: COLOR.fondo }}>
+      <Clip nombre="acceso" duracion={cambio + 20} />
+      <Sequence from={cambio}>
+        <Clip nombre="main-concourse" duracion={seg(8) - cambio} style={{ opacity: fundido }} />
+      </Sequence>
+      <Velo fondo="linear-gradient(90deg, rgba(12,22,40,0.94) 0%, rgba(12,22,40,0.82) 40%, rgba(12,22,40,0.15) 72%, rgba(12,22,40,0.05) 100%)" />
+      <div style={{ position: 'absolute', left: 120, top: 110, display: 'flex', flexDirection: 'column', gap: 28 }}>
+        <Revelar desde={seg(T.e08.texto)}>
+          <div style={{ ...estiloDisplay(120), whiteSpace: 'pre-line' }}>{COPY.acceso.texto}</div>
+        </Revelar>
+        <Filete desde={seg(T.e08.texto) + 8} ancho={160} />
+      </div>
+      <div style={{ position: 'absolute', left: 120, top: 560, opacity: 1 - salidaA }}>
+        <Datos datos={COPY.acceso.datosA} desde={seg(T.e08.datosA)} tamano={100} />
+      </div>
+      <div style={{ position: 'absolute', left: 120, top: 560 }}>
+        <Datos datos={COPY.acceso.datosB} desde={seg(T.e08.datosB)} tamano={100} />
+      </div>
+    </AbsoluteFill>
+  );
+};

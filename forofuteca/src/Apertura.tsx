@@ -23,7 +23,7 @@ const Pistas: React.FC = () => {
 
 /** Composición completa: las 10 escenas en serie + grano + audio. */
 export const Apertura: React.FC = () => {
-  const congelarGrano = seg(inicioEscena('Escena13') + T.e13.congelar);
+  const congelarGrano = seg(inicioEscena('Escena14') + T.e14.congelar);
   return (
     <AbsoluteFill style={{ background: COLOR.fondo }}>
       <Series>

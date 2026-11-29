@@ -1,6 +1,6 @@
-import { loadFont as cargarInter } from '@remotion/google-fonts/Inter';
-import { loadFont as cargarInterTight } from '@remotion/google-fonts/InterTight';
+import { loadFont as cargarJost } from '@remotion/google-fonts/Jost';
 
-// Solo los pesos y subconjuntos que se usan (el subconjunto «latin» incluye á é í ó ú ñ ¿ ¡ · ²).
-cargarInter('normal', { weights: ['400', '500', '600'], subsets: ['latin'] });
-cargarInterTight('normal', { weights: ['300', '600', '800'], subsets: ['latin'] });
+// Futura es la fuente de la pieza (ver TIPO en brand.ts). Si no está instalada en la
+// máquina que renderiza, se usa Jost (Google Fonts), una geométrica libre inspirada en Futura.
+// El subconjunto «latin» incluye á é í ó ú ñ ¿ ¡ · ².
+cargarJost('normal', { weights: ['400', '500', '600', '700', '800'], subsets: ['latin'] });

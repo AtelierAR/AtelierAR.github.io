@@ -11,7 +11,7 @@ export const COPY = {
   // 01 · Sitio: portada
   portada: {
     nombre: 'FORO FUTECA',
-    sub: 'UN NUEVO REFERENTE PARA EL DEPORTE,\nLA MÚSICA Y LA CULTURA.',
+    sub: 'UN NUEVO REFERENTE PARA EL DEPORTE,\nLA MÚSICA Y LA CULTURA',
     meta: 'CIUDAD DE GUATEMALA · RECINTO MULTIPROPÓSITO',
   },
 
@@ -30,18 +30,29 @@ export const COPY = {
 
   // 03 · Sitio: 01 — Fachada
   fachada: {
-    texto: 'UNA PIEL\nQUE RESPIRA.',
+    texto: 'UNA PIEL\nQUE RESPIRA',
     datos: [
       { n: '58 M', l: 'ALTURA MÁXIMA' },
       { n: '720 M', l: 'PERÍMETRO' },
       { n: '5,200', l: 'PANELES' },
     ],
-    nota: 'ALETAS DE ALUMINIO Y ZINC ANODIZADO.\nDE NOCHE, UNA LINTERNA URBANA.',
+    nota: 'ALETAS DE ALUMINIO Y ZINC ANODIZADO\nDE NOCHE, UNA LINTERNA URBANA',
   },
 
-  // 04 · Sitio: 02 — Campus (gráfica de barras)
+  // 04 · Sitio: clip de simulación de viento (interiores.mp4) · texto de 01 — Fachada
+  viento: {
+    texto: 'ESTUDIO DE VIENTO\nY TÉRMICO',
+    etiqueta: 'SIMULACIÓN DEL FLUJO DE VIENTO SOBRE LA ENVOLVENTE',
+    puntos: [
+      'LA PIEL FILTRA EL SOL DEL TRÓPICO',
+      'VENTILA EL VESTÍBULO DE FORMA NATURAL',
+      'SE ABRE A LAS PLAZAS Y SE CIERRA AL PONIENTE',
+    ],
+  },
+
+  // 05 · Sitio: 02 — Campus (gráfica de barras)
   campus: {
-    texto: 'UN CAMPUS URBANO,\nABIERTO 365 DÍAS.',
+    texto: 'UN CAMPUS URBANO,\nABIERTO 365 DÍAS',
     barras: [
       { l: 'ENERGÍA RENOVABLE', v: 70 },
       { l: 'REDUCCIÓN DE HUELLA DE CARBONO', v: 85 },
@@ -52,25 +63,25 @@ export const COPY = {
     ],
   },
 
-  // 05 · Sitio: 07 — Experiencia · Bahía y Plaza
+  // 06 · Sitio: 07 — Experiencia · Bahía y Plaza
   plaza: {
     texto: 'LA PLAZA',
-    nota: 'ARBOLADA, LIBRE DE AUTOS\nY ABIERTA A LA CIUDAD.',
+    nota: 'ARBOLADA, LIBRE DE AUTOS\nY ABIERTA A LA CIUDAD',
     datos: [
       { n: '6', l: 'ACCESOS PEATONALES' },
       { n: '< 3 MIN', l: 'DEL PARQUEO A LA PUERTA' },
     ],
   },
 
-  // 06 · Sitio: 07 — Experiencia · Anfiteatro
+  // 07 · Sitio: 07 — Experiencia · Anfiteatro
   anfiteatro: {
     texto: 'EL ANFITEATRO',
     cifra: '1,500',
     etiqueta: 'PERSONAS · AL AIRE LIBRE',
-    nota: 'CONCIERTOS ÍNTIMOS, EVENTOS CULTURALES\nY ACTIVACIONES DE MARCA.',
+    nota: 'CONCIERTOS ÍNTIMOS, EVENTOS CULTURALES\nY ACTIVACIONES DE MARCA',
   },
 
-  // 07 · Sitio: 07 — Experiencia · Acceso GA y GA Concourse
+  // 08 · Sitio: 07 — Experiencia · Acceso GA y GA Concourse
   acceso: {
     texto: 'DEL ACCESO\nAL CONCOURSE',
     datosA: [
@@ -83,32 +94,32 @@ export const COPY = {
     ],
   },
 
-  // 08 · Sitio: 07 — Experiencia · Museo
+  // 09 · Sitio: 07 — Experiencia · Museo
   museo: {
     texto: 'EL MUSEO',
-    nota: 'LA HISTORIA DEL CLUB Y DEL DEPORTE NACIONAL,\nJUNTO A LA TIENDA OFICIAL.',
+    nota: 'LA HISTORIA DEL CLUB Y DEL DEPORTE NACIONAL,\nJUNTO A LA TIENDA OFICIAL',
   },
 
-  // 09 · Sitio: 07 — Experiencia · Asientos VIP y GA
+  // 10 · Sitio: 07 — Experiencia · Asientos VIP y GA
   gradas: {
     texto: 'LAS GRADAS',
-    nota: 'CADA BUTACA CON LÍNEA DE VISIÓN\nA LA CANCHA Y AL ESCENARIO.',
+    nota: 'CADA BUTACA CON LÍNEA DE VISIÓN\nA LA CANCHA Y AL ESCENARIO',
     cifra: '35,000',
     etiqueta: 'AFORO MÁXIMO',
   },
 
-  // 10 · Sitio: 03/04 — Cubierta y estructura · 05 — Iluminación y pantallas
+  // 11 · Sitio: 03/04 — Cubierta y estructura · 05 — Iluminación y pantallas
   cubierta: {
-    texto: 'CUBIERTA DE BÓVEDA\nSIN COLUMNAS.',
+    texto: 'CUBIERTA DE BÓVEDA\nSIN COLUMNAS',
     datos: [
       { n: '92%', l: 'EFICIENCIA ESTRUCTURAL' },
       { n: '20%', l: 'MENOS PESO CON TENSORES' },
     ],
-    textoB: 'UN RECINTO QUE SE TRANSFORMA\nDEL PARTIDO AL CONCIERTO.',
+    textoB: 'UN RECINTO QUE SE TRANSFORMA\nDEL PARTIDO AL CONCIERTO',
     chips: ['SCOREBOARD 360°', 'ANILLO LED CONTINUO', 'RGBW'],
   },
 
-  // 11 · Sitio: 06 — Premium (mezcla de suites)
+  // 12 · Sitio: 06 — Premium (mezcla de suites)
   premium: {
     cifra: '188',
     etiqueta: 'SUITES EN TOTAL',
@@ -124,7 +135,7 @@ export const COPY = {
     ],
   },
 
-  // 12 · Sitio: 08 — Programa arquitectónico (gráfica) y Desglose de áreas
+  // 13 · Sitio: 08 — Programa arquitectónico (gráfica) y Desglose de áreas
   programa: {
     texto: 'AMENIDADES\nY PROGRAMA',
     total: '240,000 M² EN 17 NIVELES',
@@ -143,9 +154,9 @@ export const COPY = {
     ],
   },
 
-  // 13 · Sitio: cierre
+  // 14 · Sitio: cierre
   cierre: {
-    frase: 'DONDE LA CIUDAD SE REÚNE.',
+    frase: 'DONDE LA CIUDAD SE REÚNE',
     nombre: 'FORO FUTECA',
     sub: 'CIUDAD DE GUATEMALA',
   },
