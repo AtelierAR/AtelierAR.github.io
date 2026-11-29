@@ -51,16 +51,19 @@ export const VISUAL = {
 
 // ─────────────────────────────────────────────────────────────── STORYBOARD
 export const ESCENAS = [
-  { id: 'Escena01', nombre: 'TIERRA DE VOLCANES', dur: 5 },
-  { id: 'Escena02', nombre: 'DEL VOLCÁN A LA FORMA', dur: 7 },
-  { id: 'Escena03', nombre: 'FORO FUTECA', dur: 6 },
-  { id: 'Escena04', nombre: 'EN CIFRAS', dur: 8 },
-  { id: 'Escena05', nombre: 'TRES MODOS', dur: 8 },
-  { id: 'Escena06', nombre: 'LA CUBIERTA', dur: 7 },
-  { id: 'Escena07', nombre: 'UNA PIEL QUE RESPIRA', dur: 7 },
-  { id: 'Escena08', nombre: 'PREMIUM', dur: 7 },
-  { id: 'Escena09', nombre: 'ACTIVO 365 DÍAS', dur: 7 },
-  { id: 'Escena10', nombre: 'EL ÍCONO DE LA REGIÓN', dur: 11 },
+  { id: 'Escena01', nombre: 'FORO FUTECA', dur: 8 },
+  { id: 'Escena02', nombre: 'EN CIFRAS', dur: 8 },
+  { id: 'Escena03', nombre: 'UNA PIEL QUE RESPIRA', dur: 8 },
+  { id: 'Escena04', nombre: 'UN CAMPUS URBANO', dur: 8 },
+  { id: 'Escena05', nombre: 'LA PLAZA', dur: 8 },
+  { id: 'Escena06', nombre: 'EL ANFITEATRO', dur: 7 },
+  { id: 'Escena07', nombre: 'DEL ACCESO AL CONCOURSE', dur: 8 },
+  { id: 'Escena08', nombre: 'EL MUSEO', dur: 6 },
+  { id: 'Escena09', nombre: 'LAS GRADAS', dur: 8 },
+  { id: 'Escena10', nombre: 'CUBIERTA E ILUMINACIÓN', dur: 8 },
+  { id: 'Escena11', nombre: 'PREMIUM', dur: 8 },
+  { id: 'Escena12', nombre: 'AMENIDADES Y PROGRAMA', dur: 8 },
+  { id: 'Escena13', nombre: 'DONDE LA CIUDAD SE REÚNE', dur: 11 },
 ] as const;
 
 export type EscenaId = (typeof ESCENAS)[number]['id'];
@@ -78,61 +81,69 @@ export const inicioEscena = (id: EscenaId): number => {
 export const DURACION_TOTAL = ESCENAS.reduce((a, e) => a + e.dur, 0);
 
 /**
- * Tiempos internos de cada escena (segundos relativos al inicio de la escena).
+ * Tiempos internos (segundos relativos al inicio de cada escena).
  * Regla de lectura: cada texto queda en pantalla ≥ 2 × (palabras ÷ 3 palabras/s).
+ * Las escenas dejan aire después del último texto para que el presentador hable.
  */
 export const T = {
-  e01: { estratos: 0.2, durEstratos: 2.6, texto: 1.6 },
-  e02: { morph: 0.0, durMorph: 2.4, foto: 1.8, titulo: 1.2, texto: 2.6 },
-  e03: { golpe: 0.6, sub: 1.4, meta: 2.0 },
-  e04: { contador: 2.2, golpe: 2.2, datos: 2.8, pasoDato: 0.25 },
-  e05: { barras: 0.4, pasoBarra: 0.45, golpe: 1.8, texto: 2.6, fotos: 0.6 },
-  e06: { trazo: 0.3, durTrazo: 2.4, texto: 1.0, chips: 2.6 },
-  e07: { texto: 0.6, datos: 1.8, pasoDato: 0.3 },
-  e08: { cifra: 0.6, lista: 1.4, pasoNivel: 0.12, texto: 2.8 },
-  e09: { anillo: 0.3, durAnillo: 3.0, texto: 1.0, metas: 2.8 },
-  e10: { horizonte: 0.2, durHorizonte: 2.0, foro: 1.4, durForo: 2.4, frase: 2.6, golpe: 5.6, sub: 6.4, congelar: 8.0 },
+  e01: { golpe: 1.0, sub: 2.2, meta: 3.0 },
+  e02: { golpe: 2.2, datos: 2.8, pasoDato: 0.25 },
+  e03: { texto: 0.6, datos: 1.8, pasoDato: 0.3, nota: 3.0 },
+  e04: { texto: 0.6, barras: 1.4, pasoBarra: 0.2 },
+  e05: { texto: 0.6, cambio: 4.0, datos: 1.8 },
+  e06: { texto: 0.6, cifra: 1.4, nota: 2.4 },
+  e07: { texto: 0.6, datosA: 1.6, cambio: 4.0, datosB: 4.6 },
+  e08: { texto: 0.6, nota: 1.6 },
+  e09: { texto: 0.6, nota: 1.8, insertos: 3.2, cifra: 4.4 },
+  e10: { texto: 0.6, datos: 1.8, cambio: 4.0, textoB: 4.4, chips: 5.2 },
+  e11: { cifra: 0.6, barras: 1.4, pasoBarra: 0.15, fotos: 3.4 },
+  e12: { texto: 0.6, barras: 1.4, pasoBarra: 0.2, destacados: 4.2 },
+  e13: { frase: 1.0, golpe: 5.0, sub: 5.8, congelar: 8.0 },
 } as const;
 
 /** Cuadro "más fuerte" de cada escena (segundo relativo) para los stills del deck. */
 export const CUADRO_FUERTE: Record<EscenaId, number> = {
-  Escena01: 4.5,
-  Escena02: 6.5,
-  Escena03: 5.5,
-  Escena04: 7.5,
-  Escena05: 7.5,
-  Escena06: 6.5,
-  Escena07: 6.5,
-  Escena08: 6.5,
-  Escena09: 6.5,
-  Escena10: 10.5,
+  Escena01: 6.5,
+  Escena02: 7.5,
+  Escena03: 7.0,
+  Escena04: 7.0,
+  Escena05: 3.6,
+  Escena06: 6.0,
+  Escena07: 7.0,
+  Escena08: 5.0,
+  Escena09: 7.0,
+  Escena10: 7.0,
+  Escena11: 7.0,
+  Escena12: 7.0,
+  Escena13: 10.5,
 };
 
-// ─────────────────────────────────────────────────────────────── AUDIO / SINCRONÍA
+/** Duración real (s) de cada clip de /public/video, para estirarlo a la escena sin repetirlo. */
+export const CLIPS: Record<string, number> = {
+  acceso: 10.0,
+  'asiento-vip': 7.0,
+  campus: 7.0,
+  cierre: 7.0,
+  cubierta: 7.0,
+  fachada: 7.0,
+  hero: 7.0,
+  iluminacion: 7.0,
+  interiores06: 5.0,
+  llegada: 7.0,
+  'main-concourse': 9.0,
+  plaza: 7.0,
+  programa: 9.0,
+  vestibulo: 5.0,
+};
+
+// ─────────────────────────────────────────────────────────────── AUDIO
 /**
- * Pistas MARCADOR sintéticas (sin derechos de terceros) en /public/audio.
- * Reemplázalas conservando el nombre. Todo funciona con `habilitado: false`.
+ * Soundtrack sintético, tenue y sin golpes ni campanas (sin derechos de terceros):
+ * public/audio/soundtrack.mp3, generado con scripts/generar-soundtrack.py.
+ * Reemplázalo conservando el nombre. Todo funciona con `habilitado: false`.
  */
 export const AUDIO = {
   habilitado: true,
-  archivos: {
-    impacto: 'audio/impacto.mp3',
-    ambiente: 'audio/ambiente.mp3',
-  },
-  /** Los 3 golpes de la pieza (segundos absolutos). */
-  golpes: {
-    titulo: inicioEscenaSeg('Escena03') + 0.6,
-    cifra: inicioEscenaSeg('Escena04') + 2.2,
-    icono: inicioEscenaSeg('Escena10') + 5.6,
-  },
-  volumen: { impacto: 0.9, ambiente: 0.3 },
+  archivo: 'audio/soundtrack.mp3',
+  volumen: 0.8,
 } as const;
-
-function inicioEscenaSeg(id: string): number {
-  let t = 0;
-  for (const e of ESCENAS) {
-    if (e.id === id) return t;
-    t += e.dur;
-  }
-  return 0;
-}

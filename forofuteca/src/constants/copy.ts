@@ -2,101 +2,151 @@
  * FORO FUTECA · Todo el texto en pantalla (español).
  *
  * Edita aquí; las escenas no contienen texto propio.
- * ⚠ CIFRAS: cada dato lleva su fuente. Vienen del deck «Foro Futeca — Láminas
- *   complementarias» y del sitio interactivo del proyecto (programa preliminar,
- *   junio 2026). Validar contra el programa vigente antes de presentar.
+ * FUENTE ÚNICA de textos, cifras, gráficas e imágenes: sitio interactivo
+ * «Foro Futeca.html» (HKS · Diseño esquemático 2026). Cada bloque indica su sección.
+ * Validar contra el programa vigente antes de presentar.
  */
 
 export const COPY = {
-  // 01 · TIERRA DE VOLCANES
-  tierra: {
-    texto: ['GUATEMALA.', 'TIERRA DE VOLCANES.'],
-  },
-
-  // 02 · DEL VOLCÁN A LA FORMA — fuente: lámina «Concepto»
-  concepto: {
-    titulo: 'DEL VOLCÁN A LA FORMA',
-    texto: 'ESTRATOS DE LAVA QUE SE ENFRÍAN\nY SE CONVIERTEN EN LA ENVOLVENTE.',
-  },
-
-  // 03 · TÍTULO
-  titulo: {
+  // 01 · Sitio: portada
+  portada: {
     nombre: 'FORO FUTECA',
-    sub: 'UN RECINTO MULTIPROPÓSITO PARA GUATEMALA',
-    meta: 'CIUDAD DE GUATEMALA',
+    sub: 'UN NUEVO REFERENTE PARA EL DEPORTE,\nLA MÚSICA Y LA CULTURA.',
+    meta: 'CIUDAD DE GUATEMALA · RECINTO MULTIPROPÓSITO',
   },
 
-  // 04 · EN CIFRAS — fuente: lámina «El proyecto en cifras» y «Programa arquitectónico»
+  // 02 · Sitio: portada (aforo, construcción) · Programa (niveles) · Premium (suites) · Experiencia (días)
   cifras: {
-    /** m² construidos (programa: 246,622 m²; redondeado en el deck a ~250,000). */
-    m2: 250000,
-    asentado: '250 MIL M²',
-    etiqueta: 'CONSTRUIDOS',
+    aforo: 35000,
+    asentado: '35 MIL',
+    etiqueta: 'AFORO MÁXIMO',
     datos: [
-      { n: 'CAT. 4', l: 'ESTÁNDAR FIFA' },
+      { n: '270,000 M²', l: 'CONSTRUCCIÓN' },
       { n: '17', l: 'NIVELES' },
-      { n: '188', l: 'SUITES PREMIUM' },
-      { n: '3,100', l: 'CAJONES' },
+      { n: '188', l: 'SUITES' },
+      { n: '365', l: 'DÍAS ACTIVOS AL AÑO' },
     ],
   },
 
-  // 05 · TRES MODOS — fuente: lámina «Capacidad del bowl» (sitio interactivo, sección Bowl)
-  modos: {
-    filas: [
-      { k: 'FÚTBOL', n: 20591 },
-      { k: 'ESCENARIO NORTE', n: 26664 },
-      { k: 'ESCENARIO CENTRAL', n: 34591 },
-    ],
-    texto: 'UN RECINTO, TRES MODOS.',
-    rango: 'DE 20,591 A 34,591 ESPECTADORES',
-  },
-
-  // 06 · LA CUBIERTA — fuente: lámina «Cubierta y estructura»
-  cubierta: {
-    texto: 'CUBIERTA DE BÓVEDA\nSIN COLUMNAS.',
-    chips: ['SCOREBOARD 360°', 'ANILLO LED CONTINUO'],
-  },
-
-  // 07 · UNA PIEL QUE RESPIRA — fuente: lámina «Fachada»
-  piel: {
+  // 03 · Sitio: 01 — Fachada
+  fachada: {
     texto: 'UNA PIEL\nQUE RESPIRA.',
     datos: [
       { n: '58 M', l: 'ALTURA MÁXIMA' },
       { n: '720 M', l: 'PERÍMETRO' },
       { n: '5,200', l: 'PANELES' },
     ],
+    nota: 'ALETAS DE ALUMINIO Y ZINC ANODIZADO.\nDE NOCHE, UNA LINTERNA URBANA.',
   },
 
-  // 08 · PREMIUM — fuente: láminas «Premium por nivel» y «Mezcla de suites»
+  // 04 · Sitio: 02 — Campus (gráfica de barras)
+  campus: {
+    texto: 'UN CAMPUS URBANO,\nABIERTO 365 DÍAS.',
+    barras: [
+      { l: 'ENERGÍA RENOVABLE', v: 70 },
+      { l: 'REDUCCIÓN DE HUELLA DE CARBONO', v: 85 },
+      { l: 'ACCESO EN TRANSPORTE', v: 55 },
+      { l: 'EVACUACIÓN EN MENOS DE 8 MIN', v: 90 },
+      { l: 'SUELO PERMEABLE', v: 48 },
+      { l: 'ÁREA VERDE', v: 35 },
+    ],
+  },
+
+  // 05 · Sitio: 07 — Experiencia · Bahía y Plaza
+  plaza: {
+    texto: 'LA PLAZA',
+    nota: 'ARBOLADA, LIBRE DE AUTOS\nY ABIERTA A LA CIUDAD.',
+    datos: [
+      { n: '6', l: 'ACCESOS PEATONALES' },
+      { n: '< 3 MIN', l: 'DEL PARQUEO A LA PUERTA' },
+    ],
+  },
+
+  // 06 · Sitio: 07 — Experiencia · Anfiteatro
+  anfiteatro: {
+    texto: 'EL ANFITEATRO',
+    cifra: '1,500',
+    etiqueta: 'PERSONAS · AL AIRE LIBRE',
+    nota: 'CONCIERTOS ÍNTIMOS, EVENTOS CULTURALES\nY ACTIVACIONES DE MARCA.',
+  },
+
+  // 07 · Sitio: 07 — Experiencia · Acceso GA y GA Concourse
+  acceso: {
+    texto: 'DEL ACCESO\nAL CONCOURSE',
+    datosA: [
+      { n: '13 MIL', l: 'PERSONAS POR HORA' },
+      { n: '100%', l: 'BOLETO DIGITAL' },
+    ],
+    datosB: [
+      { n: '42', l: 'PUNTOS DE VENTA' },
+      { n: '14,200 M²', l: 'DE CONCOURSE CONTINUO' },
+    ],
+  },
+
+  // 08 · Sitio: 07 — Experiencia · Museo
+  museo: {
+    texto: 'EL MUSEO',
+    nota: 'LA HISTORIA DEL CLUB Y DEL DEPORTE NACIONAL,\nJUNTO A LA TIENDA OFICIAL.',
+  },
+
+  // 09 · Sitio: 07 — Experiencia · Asientos VIP y GA
+  gradas: {
+    texto: 'LAS GRADAS',
+    nota: 'CADA BUTACA CON LÍNEA DE VISIÓN\nA LA CANCHA Y AL ESCENARIO.',
+    cifra: '35,000',
+    etiqueta: 'AFORO MÁXIMO',
+  },
+
+  // 10 · Sitio: 03/04 — Cubierta y estructura · 05 — Iluminación y pantallas
+  cubierta: {
+    texto: 'CUBIERTA DE BÓVEDA\nSIN COLUMNAS.',
+    datos: [
+      { n: '92%', l: 'EFICIENCIA ESTRUCTURAL' },
+      { n: '20%', l: 'MENOS PESO CON TENSORES' },
+    ],
+    textoB: 'UN RECINTO QUE SE TRANSFORMA\nDEL PARTIDO AL CONCIERTO.',
+    chips: ['SCOREBOARD 360°', 'ANILLO LED CONTINUO', 'RGBW'],
+  },
+
+  // 11 · Sitio: 06 — Premium (mezcla de suites)
   premium: {
     cifra: '188',
-    etiqueta: 'SUITES PREMIUM',
-    /** De arriba hacia abajo según el corte por nivel (confirmar orden Altavista / Etherea Lounge). */
-    niveles: [
-      'SKY TERRACE',
-      'RIBERA SUITES',
-      'ALTILLO SUITES',
-      'RIBERA LOUNGE',
-      'ETHEREA SUITES',
-      'ALTILLO LOUNGE',
-      'ALTAVISTA SUITES',
-      'ETHEREA LOUNGE',
-      'LA CEIBA LOUNGE PLAZA',
-      'ABISMO NIGHTCLUBS',
+    etiqueta: 'SUITES EN TOTAL',
+    barras: [
+      { l: 'BALCONY SUITES', v: 50 },
+      { l: 'SIGNATURE SUITES', v: 48 },
+      { l: 'ELITE SUITES', v: 36 },
+      { l: 'ELITE TERRACE SUITES', v: 24 },
+      { l: 'CORNER SUITES', v: 14 },
+      { l: 'TERRACE SUITES', v: 8 },
+      { l: 'PRESIDENTIAL SUITES', v: 7 },
+      { l: 'MEDIA SUITE', v: 1 },
     ],
-    texto: 'DIEZ EXPERIENCIAS, DE LA TERRAZA AL CLUB.',
   },
 
-  // 09 · ACTIVO 365 DÍAS — fuente: láminas «Campus urbano», «Experiencia» y «Envolvente»
-  campus: {
-    texto: 'UN FRAGMENTO\nDE CIUDAD,\nACTIVO 365 DÍAS.',
-    metas: ['6 ACCESOS PEATONALES', 'META: CERTIFICACIÓN EDGE ADVANCED'],
+  // 12 · Sitio: 08 — Programa arquitectónico (gráfica) y Desglose de áreas
+  programa: {
+    texto: 'AMENIDADES\nY PROGRAMA',
+    total: '240,000 M² EN 17 NIVELES',
+    barras: [
+      { l: 'ESTACIONAMIENTO', v: 115540 },
+      { l: 'BACK OF HOUSE Y OPERACIÓN', v: 20600 },
+      { l: 'CONCOURSE Y CIRCULACIONES', v: 20100 },
+      { l: 'PALCOS Y HOSPITALIDAD', v: 14500 },
+      { l: 'CANCHA / ARENA CENTRAL', v: 10425 },
+      { l: '19TH HOLE CLUB', v: 3750 },
+      { l: 'COMERCIO Y GASTRONOMÍA', v: 3000 },
+    ],
+    destacados: [
+      { n: '10,713 M²', l: 'AMENIDADES' },
+      { n: '6,532 M²', l: 'CENTRO DE CONVENCIONES' },
+    ],
   },
 
-  // 10 · EL ÍCONO DE LA REGIÓN
-  icono: {
-    frase: 'EL NUEVO ÍCONO DE LA REGIÓN.',
+  // 13 · Sitio: cierre
+  cierre: {
+    frase: 'DONDE LA CIUDAD SE REÚNE.',
     nombre: 'FORO FUTECA',
-    sub: 'CIUDAD DE GUATEMALA · INICIO DE OBRA 2027',
+    sub: 'CIUDAD DE GUATEMALA',
   },
 } as const;

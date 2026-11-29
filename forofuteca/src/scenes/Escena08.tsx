@@ -1,55 +1,24 @@
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { AbsoluteFill } from 'remotion';
 import { COLOR, seg, T } from '../constants/brand';
 import { COPY } from '../constants/copy';
-import { Foto } from '../components/Foto';
+import { Filete } from '../components/Lineas';
+import { Imagen, Velo } from '../components/Medios';
 import { estiloDisplay, estiloTexto, Revelar } from '../components/Texto';
-import { entrada } from '../components/utilidades';
 
-/** 08 · PREMIUM — 188 suites y los diez niveles de hospitalidad, de la terraza al club. */
-export const Escena08: React.FC = () => {
-  const frame = useCurrentFrame();
-  return (
-    <AbsoluteFill style={{ background: COLOR.fondo }}>
-      <div style={{ position: 'absolute', left: 0, top: 0, width: 860, height: 1080, overflow: 'hidden' }}>
-        <Foto src="img/lounge_premium.jpg" duracion={seg(7)} zoom={[1.15, 1.04]} posicion="40% center" />
-      </div>
-      <div style={{ position: 'absolute', left: 960, top: 80, display: 'flex', alignItems: 'flex-end', gap: 32 }}>
-        <Revelar desde={seg(T.e08.cifra)}>
-          <div style={{ ...estiloDisplay(220, COLOR.dorado) }}>{COPY.premium.cifra}</div>
-        </Revelar>
-        <Revelar desde={seg(T.e08.cifra) + 8}>
-          <div style={{ ...estiloTexto(40), paddingBottom: 24 }}>{COPY.premium.etiqueta}</div>
-        </Revelar>
-      </div>
-      <div style={{ position: 'absolute', left: 960, top: 350, width: 840, display: 'flex', flexDirection: 'column' }}>
-        {COPY.premium.niveles.map((n, i) => {
-          const p = entrada(frame, seg(T.e08.lista + i * T.e08.pasoNivel), 16);
-          return (
-            <div
-              key={n}
-              style={{
-                ...estiloTexto(36),
-                fontWeight: 500,
-                height: 52,
-                display: 'flex',
-                alignItems: 'center',
-                borderTop: `1px solid ${COLOR.marinoClaro}`,
-                opacity: p,
-                transform: `translateY(${(1 - p) * 14}px)`,
-              }}
-            >
-              <span style={{ width: 14, height: 14, background: COLOR.dorado, marginRight: 28, flexShrink: 0 }} />
-              {n}
-            </div>
-          );
-        })}
-      </div>
-      <div style={{ position: 'absolute', left: 960, top: 930, width: 860 }}>
-        <Revelar desde={seg(T.e08.texto)}>
-          <div style={{ ...estiloTexto(40, COLOR.dorado) }}>{COPY.premium.texto}</div>
-        </Revelar>
-      </div>
-    </AbsoluteFill>
-  );
-};
+/** 08 · EL MUSEO — galería del club y tienda oficial (sitio: 07 — Experiencia · Museo). */
+export const Escena08: React.FC = () => (
+  <AbsoluteFill style={{ background: COLOR.fondo }}>
+    <Imagen nombre="museo" duracion={seg(6)} zoom={[1.02, 1.12]} paneo={[0, -50]} />
+    <Velo fondo="linear-gradient(0deg, rgba(12,22,40,0.96) 0%, rgba(12,22,40,0.85) 30%, rgba(12,22,40,0.1) 62%)" />
+    <div style={{ position: 'absolute', left: 120, top: 640, display: 'flex', flexDirection: 'column', gap: 24 }}>
+      <Revelar desde={seg(T.e08.texto)}>
+        <div style={{ ...estiloDisplay(130) }}>{COPY.museo.texto}</div>
+      </Revelar>
+      <Filete desde={seg(T.e08.texto) + 8} ancho={160} />
+      <Revelar desde={seg(T.e08.nota)}>
+        <div style={{ ...estiloTexto(40), whiteSpace: 'pre-line', lineHeight: 1.35 }}>{COPY.museo.nota}</div>
+      </Revelar>
+    </div>
+  </AbsoluteFill>
+);

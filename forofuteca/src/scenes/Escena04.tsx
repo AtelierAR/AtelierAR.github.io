@@ -1,40 +1,23 @@
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { AbsoluteFill } from 'remotion';
 import { COLOR, seg, T } from '../constants/brand';
 import { COPY } from '../constants/copy';
-import { Contador } from '../components/Contador';
-import { Estratos } from '../components/Estratos';
-import { estiloDisplay, estiloTexto, Golpe, Revelar } from '../components/Texto';
+import { BarrasH } from '../components/Bloques';
+import { Clip, Velo } from '../components/Medios';
+import { estiloDisplay, Revelar } from '../components/Texto';
 
-/** 04 · EN CIFRAS — contador de m² que se asienta como «250 MIL M²», y cuatro datos. */
-export const Escena04: React.FC = () => {
-  const frame = useCurrentFrame();
-  const fGolpe = seg(T.e04.golpe);
-  return (
-    <AbsoluteFill style={{ background: COLOR.fondo }}>
-      <Estratos trazo={1} forma={1} fase={frame / 40} opacidad={0.14} />
-      <div style={{ position: 'absolute', top: 130, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20 }}>
-        <div style={{ height: 280, display: 'flex', alignItems: 'center' }}>
-          {frame < fGolpe ? (
-            <Contador hasta={COPY.cifras.m2} desde={6} duracion={fGolpe - 6} tamano={260} />
-          ) : (
-            <Golpe en={fGolpe}>
-              <div style={{ ...estiloDisplay(260, COLOR.dorado) }}>{COPY.cifras.asentado}</div>
-            </Golpe>
-          )}
-        </div>
-        <div style={{ ...estiloTexto(40), opacity: frame >= fGolpe ? 1 : 0 }}>{COPY.cifras.etiqueta}</div>
-      </div>
-      <div style={{ position: 'absolute', top: 660, left: 120, right: 120, display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', borderTop: `2px solid ${COLOR.doradoOscuro}` }}>
-        {COPY.cifras.datos.map((d, i) => (
-          <Revelar key={d.l} desde={seg(T.e04.datos + i * T.e04.pasoDato)}>
-            <div style={{ paddingTop: 36, display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <div style={{ ...estiloDisplay(110, COLOR.dorado) }}>{d.n}</div>
-              <div style={{ ...estiloTexto(36) }}>{d.l}</div>
-            </div>
-          </Revelar>
-        ))}
-      </div>
-    </AbsoluteFill>
-  );
-};
+/** 04 · UN CAMPUS URBANO — vista aérea y la gráfica de metas del sitio (02 — Campus). */
+export const Escena04: React.FC = () => (
+  <AbsoluteFill style={{ background: COLOR.fondo }}>
+    <Clip nombre="campus" duracion={seg(8)} zoom={[1.0, 1.08]} style={{ left: 760 }} />
+    <Velo fondo="linear-gradient(90deg, rgba(12,22,40,1) 0%, rgba(12,22,40,1) 40%, rgba(12,22,40,0.3) 62%, rgba(12,22,40,0) 80%)" />
+    <div style={{ position: 'absolute', left: 120, top: 96 }}>
+      <Revelar desde={seg(T.e04.texto)}>
+        <div style={{ ...estiloDisplay(92), whiteSpace: 'pre-line' }}>{COPY.campus.texto}</div>
+      </Revelar>
+    </div>
+    <div style={{ position: 'absolute', left: 120, top: 360 }}>
+      <BarrasH barras={COPY.campus.barras} desde={seg(T.e04.barras)} paso={seg(T.e04.pasoBarra)} ancho={860} max={100} sufijo="%" />
+    </div>
+  </AbsoluteFill>
+);

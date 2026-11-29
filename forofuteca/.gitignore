@@ -5,3 +5,4 @@ out/
 # Renders privados del proyecto: no se versionan (copiarlos a mano)
 public/img/
 render/
+public/video/

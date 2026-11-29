@@ -1,53 +1,48 @@
 import React from 'react';
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Sequence, useCurrentFrame } from 'remotion';
 import { COLOR, seg, T } from '../constants/brand';
 import { COPY } from '../constants/copy';
-import { Estratos } from '../components/Estratos';
-import { Horizonte } from '../components/Horizonte';
-import { Filete, Luminaria } from '../components/Lineas';
-import { estiloDisplay, estiloTexto, Golpe, Revelar } from '../components/Texto';
-import { entrada, lerp, tramo } from '../components/utilidades';
+import { Datos } from '../components/Bloques';
+import { Filete } from '../components/Lineas';
+import { Clip, Velo } from '../components/Medios';
+import { estiloDisplay, estiloTexto, Revelar } from '../components/Texto';
+import { tramo } from '../components/utilidades';
 
-/**
- * 10 · EL ÍCONO DE LA REGIÓN — los volcanes al fondo, la ciudad en silueta y el
- * Foro que se levanta como una linterna dorada. Cierre con el nombre y 3 s estáticos.
- */
+/** 10 · CUBIERTA E ILUMINACIÓN — bóveda sin columnas y el modo concierto (sitio: 03, 04 y 05). */
 export const Escena10: React.FC = () => {
-  const real = useCurrentFrame();
-  const congelar = seg(T.e10.congelar);
-  const frame = Math.min(real, congelar);
-  const fGolpe = seg(T.e10.golpe);
-  const horizonte = tramo(frame, seg(T.e10.horizonte), seg(T.e10.horizonte + T.e10.durHorizonte));
-  const foro = tramo(frame, seg(T.e10.foro), seg(T.e10.foro + T.e10.durForo));
-  const brillo = tramo(frame, seg(T.e10.foro + T.e10.durForo * 0.6), seg(T.e10.foro + T.e10.durForo + 0.8));
-  // La frase sale antes del golpe para dejar el cielo al nombre.
-  const salidaFrase = 1 - tramo(frame, fGolpe - 18, fGolpe - 4);
-  const suelo = 900;
+  const frame = useCurrentFrame();
+  const cambio = seg(T.e10.cambio);
+  const fundido = tramo(frame, cambio, cambio + 20);
+  // El primer bloque de texto sale antes de que entre el segundo (nunca se enciman).
+  const salidaA = tramo(frame, cambio - 12, cambio + 2);
   return (
     <AbsoluteFill style={{ background: COLOR.fondo }}>
-      <AbsoluteFill style={{ background: `linear-gradient(180deg, ${COLOR.fondo} 0%, ${COLOR.fondo} 45%, ${COLOR.marino} 100%)` }} />
-      <Luminaria x={960} y={suelo - 120} radio={620} intensidad={0.1 * brillo} congelarEn={congelar} />
-      {/* volcanes lejanos: los mismos estratos de la escena 01, tenues */}
-      <Estratos trazo={horizonte} forma={0} lineas={9} base={700} sep={14} altura={240} opacidad={0.45} />
-      <Horizonte suelo={suelo} ciudad={horizonte} foro={foro} brillo={brillo} />
-
-      <div style={{ position: 'absolute', top: 150, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: salidaFrase }}>
-        <Revelar desde={seg(T.e10.frase)}>
-          <div style={{ ...estiloDisplay(110) }}>{COPY.icono.frase}</div>
+      <Clip nombre="cubierta" duracion={cambio + 20} />
+      <Sequence from={cambio}>
+        <Clip nombre="iluminacion" duracion={seg(8) - cambio} style={{ opacity: fundido }} />
+      </Sequence>
+      <Velo fondo="linear-gradient(90deg, rgba(12,22,40,0.94) 0%, rgba(12,22,40,0.82) 40%, rgba(12,22,40,0.15) 72%, rgba(12,22,40,0.05) 100%)" />
+      <div style={{ position: 'absolute', left: 120, top: 110, display: 'flex', flexDirection: 'column', gap: 28, opacity: 1 - salidaA }}>
+        <Revelar desde={seg(T.e10.texto)}>
+          <div style={{ ...estiloDisplay(104), whiteSpace: 'pre-line' }}>{COPY.cubierta.texto}</div>
         </Revelar>
+        <Filete desde={seg(T.e10.texto) + 8} ancho={160} />
       </div>
-
-      {real >= fGolpe && (
-        <div style={{ position: 'absolute', top: 110, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 28 }}>
-          <Golpe en={fGolpe}>
-            <div style={{ ...estiloDisplay(200) }}>{COPY.icono.nombre}</div>
-          </Golpe>
-          <Filete desde={fGolpe + 8} ancho={220} />
-          <div style={{ opacity: entrada(frame, seg(T.e10.sub), 20), transform: `translateY(${lerp(16, 0, entrada(frame, seg(T.e10.sub), 20))}px)` }}>
-            <div style={{ ...estiloTexto(40, COLOR.dorado) }}>{COPY.icono.sub}</div>
-          </div>
+      <div style={{ position: 'absolute', left: 120, top: 640, opacity: 1 - salidaA }}>
+        <Datos datos={COPY.cubierta.datos} desde={seg(T.e10.datos)} tamano={110} />
+      </div>
+      <div style={{ position: 'absolute', left: 120, top: 110, display: 'flex', flexDirection: 'column', gap: 40 }}>
+        <Revelar desde={seg(T.e10.textoB)}>
+          <div style={{ ...estiloDisplay(92), whiteSpace: 'pre-line' }}>{COPY.cubierta.textoB}</div>
+        </Revelar>
+        <div style={{ display: 'flex', gap: 16 }}>
+          {COPY.cubierta.chips.map((c, i) => (
+            <Revelar key={c} desde={seg(T.e10.chips) + i * 8}>
+              <div style={{ ...estiloTexto(36, COLOR.dorado), border: `2px solid ${COLOR.dorado}`, padding: '10px 20px', whiteSpace: 'nowrap', background: 'rgba(12,22,40,0.6)' }}>{c}</div>
+            </Revelar>
+          ))}
         </div>
-      )}
+      </div>
     </AbsoluteFill>
   );
 };
